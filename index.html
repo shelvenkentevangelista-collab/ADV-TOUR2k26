@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Educational Tour Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14263a;--mist:#eaf0f2;--sea:#1f7a70;--sun:#f2b84b;--paper:#ffffff;--line:#c9d6da;--muted:#4b6070}
+@media (prefers-color-scheme:dark){:root{--ink:#eaf0f2;--mist:#0f1c29;--sea:#5cc4b6;--sun:#f2b84b;--paper:#16283a;--line:#2b4156;--muted:#a3b6c4}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mist);color:var(--ink);font:1.05rem/1.7 "Source Serif 4",Georgia,serif}
+h1,h2,h3,.nav{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;padding:.8rem 1.25rem;background:var(--ink);color:var(--mist);font-weight:500}
+@media (prefers-color-scheme:dark){.nav{background:#0a141e;color:#eaf0f2}}
+.nav b{margin-right:auto;font-weight:800}
+.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+header.hero{padding:clamp(3rem,10vw,7rem) 1.25rem 3rem;max-width:1000px;margin:auto}
+.hero h1{font-size:clamp(2.4rem,8vw,5.5rem);line-height:1;margin:0 0 1rem;font-weight:800;letter-spacing:-.03em}
+.hero p{max-width:60ch;color:var(--muted);margin:.4rem 0}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.facts span{background:var(--sun);color:#14263a;padding:.3rem .8rem;border-radius:99px;font:600 .9rem "Bricolage Grotesque",sans-serif}
+main{max-width:1000px;margin:auto;padding:0 1.25rem 4rem}
+section{padding-top:3rem}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 1.25rem;border-bottom:4px solid var(--sea);display:inline-block;padding-bottom:.2rem}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+figure button{all:unset;display:block;width:100%;cursor:zoom-in}
+figure img,.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:repeating-linear-gradient(45deg,var(--line) 0 10px,transparent 10px 20px);}
+.ph{display:grid;place-items:center;color:var(--muted);font:600 .9rem "Bricolage Grotesque",sans-serif}
+figcaption{padding:.8rem 1rem;font-size:.95rem}
+figcaption b{display:block;font-family:"Bricolage Grotesque",sans-serif}
+.cert img,.cert .ph{aspect-ratio:3/2;object-fit:contain}
+.entry{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--sea);border-radius:6px;margin-bottom:1rem}
+.entry summary{cursor:pointer;padding:1rem 1.25rem;font:700 1.15rem "Bricolage Grotesque",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.entry summary::-webkit-details-marker{display:none}
+.entry summary small{font-weight:500;color:var(--muted)}
+.entry .body{padding:0 1.25rem 1.25rem;max-width:68ch}
+.entry .body p{margin:.7rem 0}
+footer{padding:2rem 1.25rem;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+dialog{border:0;padding:0;background:transparent;max-width:94vw}
+dialog::backdrop{background:rgba(10,20,30,.85)}
+dialog img{max-width:94vw;max-height:88vh;display:block;border-radius:4px}
+dialog p{color:#fff;text-align:center;margin:.5rem 0 0;font-size:.95rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <b id="navName">My Portfolio</b>
+  <a href="#certificates">Certificates</a>
+  <a href="#pictures">Pictures</a>
+  <a href="#journals">Journals</a>
+  <a href="#reflection">Reflection</a>
+</nav>
+
+<header class="hero">
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+  <div class="facts" id="facts"></div>
+</header>
+
+<main>
+  <section id="certificates"><h2>Certificates</h2><div class="grid cert" id="certGrid"></div></section>
+  <section id="pictures"><h2>Pictures</h2><div class="grid" id="picGrid"></div></section>
+  <section id="journals"><h2>Journals</h2><div id="journalList"></div></section>
+  <section id="reflection"><h2>Reflection</h2><div class="entry"><div class="body" id="reflectionText" style="padding-top:1rem"></div></div></section>
+</main>
+
+<footer id="foot"></footer>
+
+<dialog id="lb"><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+
+<script>
+/* ============================================================
+   EDIT ONLY THIS BLOCK.
+   Put image files in an "images" folder next to index.html and
+   write their paths, e.g. "images/day1.jpg". Leave "" to show a placeholder.
+   ============================================================ */
+const DATA = {
+  name: "Shelven Kent S. Evangelista",
+  course: "BSIT, Holy Cross of Davao College, Inc.",
+  school: "Holy Cross of Davao College, Inc.",
+  title: "Davao Day Tour Portfolio",
+  intro: "On November 24, 2026, our BS Information Technology class went on a one-day educational tour around Davao City. We visited a data center, a software company, and two public safety offices. This page holds my certificates, photos, and journal.",
+  facts: ["Destination: Davao City", "Date: November 24, 2026", "Organized by: HCDC, BS Information Technology", "Travel agency: World of Adventures Travel & Tours"],
+
+  certificates: [
+    { title: "Certificate of Participation", note: "Add the issuer and date from your certificate", img: "" }
+  ],
+
+  pictures: [
+    { title: "PLDT Vitro, Inc.", note: "Listening to the presentation at the PLDT Innolab", img: "images/vitro.jpg" },
+    { title: "Lunch at Buffet 101, SM Lanang", note: "Lunch break with classmates", img: "images/lunch.jpg" },
+    { title: "Jairosoft, Inc.", note: "Our group in front of the Jairosoft building", img: "images/jairosoft.jpg" },
+    { title: "Davao City Central 911", note: "Our group with the Fire Auxiliary Service trucks", img: "images/central911.jpg" },
+    { title: "Public Safety and Security Office", note: "Attending the briefing in the conference room", img: "images/psso.jpg" },
+    { title: "Group photo", note: "With my classmates during the tour", img: "images/group.jpg" }
+  ],
+
+  journals: [
+    { day: "7:30 a.m.", date: "November 24, 2026", title: "Assembly and departure",
+      text: ["We met at the HCDC campus, greeted our tour guide Ralph Mitchell Badayos, and boarded our assigned coaster. The group was 20 students and 1 faculty member.",
+             "My own note: add how you felt before the trip and what you expected."] },
+    { day: "9:00 a.m.", date: "November 24, 2026", title: "PLDT Vitro, Inc.",
+      text: ["We started at the PLDT Innolab for a presentation, then toured the Vitro data center in two batches. Vitro is a leading hyperscale data center provider in the Philippines and a subsidiary of ePLDT, the ICT holding company of the PLDT Group. It offers secure and reliable data center services to enterprises, hyperscalers, and telcos.",
+             "My own note: add what you saw inside, what the presenters explained, and the part you found most interesting."] },
+    { day: "12:00 p.m.", date: "November 24, 2026", title: "Lunch at Buffet 101, SM Lanang",
+      text: ["We had an eat-all-you-can lunch at Buffet 101 International Cuisine in SM Lanang.",
+             "My own note: add anything memorable from lunch."] },
+    { day: "2:00 p.m.", date: "November 24, 2026", title: "Jairosoft, Inc.",
+      text: ["Jairosoft is a software company with Agile teams of architects, project managers, full-stack developers, and software testers. They work in Agile/Scrum and use technologies such as ASP.NET, C#, Azure, JavaScript, and Angular JS. Their QA team uses Test Driven Development, unit testing, Selenium IDE, and Atlassian JIRA.",
+             "My own note: add how this connects to your IT subjects and what you learned about working in a software team."] },
+    { day: "3:30 p.m.", date: "November 24, 2026", title: "Davao City Central Communication and Emergency Response Center",
+      text: ["Also known as Central 911, it provides emergency response services for Davao City, including medical assistance, search and rescue, fire auxiliary, and K-9 services. It was launched on September 27, 2002, through a partnership between Davao Light and Power Company and the City Government. It began as a street lighting project using a Geographic Information System and grew into a centralized system that connects residents to the nearest responders.",
+             "My own note: add how the technology you saw is used in the center."] },
+    { day: "4:00 p.m.", date: "November 24, 2026", title: "Public Safety and Security Office (PSSO)",
+      text: ["PSSO was established in 2010 under Executive Order No. 12, Series of 2010. It was first named the Public Safety Command Center and was created to address bombing incidents and strengthen peace and public safety in Davao City.",
+             "My own note: add what you learned about how the city uses technology for safety."] },
+    { day: "5:00 p.m.", date: "November 24, 2026", title: "End of tour",
+      text: ["The tour ended and we were dropped off at the HCDC campus.",
+             "My own note: add your closing thoughts for the day."] }
+  ],
+
+  reflection: [
+    "The Davao day tour showed me that Information Technology is not limited to writing code in a classroom. In one day we saw three different sides of the field: the infrastructure that keeps systems running, the teams that build software, and the public services that depend on technology to protect people.",
+    "At PLDT Vitro, I learned how a data center supports enterprises, telcos, and other companies by keeping their data and services secure and available. It made me realize that every app and website we use depends on a physical facility and a team that keeps it reliable around the clock. At Jairosoft, I saw how a software company organizes its work through Agile and Scrum, with developers, architects, project managers, and testers each doing a part. This connected directly to what we study, especially the value of planning, teamwork, and testing before software is released.",
+    "The visits to Davao City Central 911 and the Public Safety and Security Office showed a different purpose for technology. Central 911 began as a street lighting project and grew into a system that links residents to the nearest emergency responders. PSSO was created to strengthen peace and public safety in the city. These visits taught me that IT work can directly help protect lives, and that systems like these need to be accurate, fast, and dependable.",
+    "Overall, this tour helped me see the different career paths open to an IT graduate, such as infrastructure, software development, quality assurance, and public service systems. It also reminded me to keep improving my technical skills and my ability to work with others. I am thankful to Holy Cross of Davao College, our faculty, our tour guide, and the companies and offices that welcomed us."
+  ]
+};
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.textContent = h; return e; };
+
+document.title = DATA.title + " | " + DATA.name;
+$("navName").textContent = DATA.name;
+$("title").textContent = DATA.title;
+$("intro").textContent = DATA.intro;
+DATA.facts.forEach(f => $("facts").append(el("span", "", f)));
+$("foot").textContent = DATA.name + ", " + DATA.course + ", " + DATA.school;
+
+function card(item, grid){
+  const f = el("figure");
+  if (item.img){
+    const b = el("button"); b.type = "button"; b.setAttribute("aria-label", "Enlarge " + item.title);
+    const i = el("img"); i.src = item.img; i.alt = item.title + ". " + item.note; i.loading = "lazy";
+    i.onerror = () => { b.replaceWith(el("div", "ph", "Image not found")); };
+    b.append(i); b.onclick = () => openLb(item); f.append(b);
+  } else f.append(el("div", "ph", "Add your image"));
+  const c = el("figcaption"); c.append(el("b", "", item.title), document.createTextNode(item.note));
+  f.append(c); grid.append(f);
+}
+DATA.certificates.forEach(c => card(c, $("certGrid")));
+DATA.pictures.forEach(p => card(p, $("picGrid")));
+
+DATA.journals.forEach((j, n) => {
+  const d = el("details", "entry"); if (n === 0) d.open = true;
+  const s = el("summary"); s.append(el("span", "", j.day + ": " + j.title), el("small", "", j.date));
+  const b = el("div", "body"); j.text.forEach(t => b.append(el("p", "", t)));
+  d.append(s, b); $("journalList").append(d);
+});
+DATA.reflection.forEach(t => $("reflectionText").append(el("p", "", t)));
+
+const lb = $("lb");
+function openLb(item){ $("lbImg").src = item.img; $("lbImg").alt = item.title; $("lbCap").textContent = item.title; lb.showModal(); }
+lb.addEventListener("click", () => lb.close());
+</script>
+</body>
+</html>
